@@ -4,11 +4,7 @@
 
 This repository accompanies our study of how downstream reciprocity affects the persistence of upstream reciprocity in populations with defectors. We compare a **baseline system** containing upstream reciprocators and defectors with a **full system** that also includes downstream reciprocators.
 
-The simulation codes, numerical data, and plotting scripts are
-organized into separate folders corresponding to the figures
-in the manuscript. The figures can be reproduced using the
-provided numerical data and the corresponding plotting scripts
-without rerunning the simulations.
+To inspect a result, open its figure folder below. To redraw a plot, start with the saved data and the plotting script in the same folder. The [worked example](#redraw-a-figure-9-panel) uses Figure 9 and requires no simulation run.
 
 ## Figure guide
 
@@ -19,7 +15,7 @@ without rerunning the simulations.
 | [5](Fig.%205/) | Overlapping generations with global resetting (OGG) | [Baseline](Fig.%205/subplot%20%28a%29/) · [Full](Fig.%205/subplot%20%28b%29/) |
 | [6](Fig.%206/) | Overlapping generations with local resetting (OGL) | [Baseline](Fig.%206/subplot%20%28a%29/) · [Full](Fig.%206/subplot%20%28b%29/) |
 | [7](Fig.%207/) | Clustering and contacts between behavioural types | Select [subplot (a)](Fig.%207/subplot%20%28a%29/) through [subplot (f)](Fig.%207/subplot%20%28f%29/) |
-| [8](Fig.%208/) | One versus five update attempts per generation at N = 50 | [OGG](Fig.%208/OGG/) · [OGL](Fig.%208/OGL/) |
+| [8](Fig.%208/) | Asynchronous versus semi-synchronous updating at N = 50 | [OGG](Fig.%208/OGG/) · [OGL](Fig.%208/OGL/) |
 | [9](Fig.%209/) | Erdős–Rényi networks | [Baseline](Fig.%209/UD/) · [Full](Fig.%209/UDnD/) |
 | [10](Fig.%2010/) | Watts–Strogatz networks | [Baseline](Fig.%2010/UD/) · [Full](Fig.%2010/UDnD/) |
 | [11](Fig.%2011/) | Barabási–Albert networks | [Baseline](Fig.%2011/UD/) · [Full](Fig.%2011/UDnD/) |
