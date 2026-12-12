@@ -61,7 +61,7 @@ For simulations and the other analyses, install the additional Python packages a
 python -m pip install networkx numba scipy tqdm
 ```
 
-Run each script **from its own directory** so relative file paths resolve correctly. Some simulations run for 10 million generations and use multiple CPU cores. Check the settings before launching a full run. A new stochastic run can give different numerical values.
+Run each script **from its own directory** so relative file paths resolve correctly. Some simulations run for 10 million generations and use multiple CPU cores. Check the settings before launching a full run. 
 
 ## How to navigate the subfolders
 
