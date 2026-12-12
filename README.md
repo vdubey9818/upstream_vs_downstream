@@ -4,7 +4,11 @@
 
 This repository accompanies our study of how downstream reciprocity affects the persistence of upstream reciprocity in populations with defectors. We compare a **baseline system** containing upstream reciprocators and defectors with a **full system** that also includes downstream reciprocators.
 
-To inspect a result, open its figure folder below. To redraw a plot, start with the saved data and the plotting script in the same folder. The [worked example](#redraw-a-figure-9-panel) uses Figure 9 and requires no simulation run.
+The simulation codes, numerical data, and plotting scripts are
+organized into separate folders corresponding to the figures
+in the manuscript. The figures can be reproduced using the
+provided numerical data and the corresponding plotting scripts
+without rerunning the simulations.
 
 ## Figure guide
 
