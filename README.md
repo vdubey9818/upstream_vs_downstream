@@ -24,18 +24,37 @@ without rerunning the simulations.
 | [10](Fig.%2010/) | Watts–Strogatz networks | [Baseline](Fig.%2010/UD/) · [Full](Fig.%2010/UDnD/) |
 | [11](Fig.%2011/) | Barabási–Albert networks | [Baseline](Fig.%2011/UD/) · [Full](Fig.%2011/UDnD/) |
 
-## Redraw a Figure 9 panel
+## Reproducing the Figures
 
-This example uses the [full system with global resetting](Fig.%209/UDnD/OGG/). Open PowerShell in the repository root and run the following commands with Python 3 installed.
+The numerical data and corresponding Python plotting scripts are
+provided in the respective figure folders. To reproduce a plot,
+navigate to the appropriate subfolder and execute the plotting
+script using Python 3.
 
-```powershell
-python -m pip install numpy matplotlib
-Set-Location "Fig. 9/UDnD/OGG"
+For example, to reproduce the results for the full system with
+overlapping generations and global resetting (OGG) on an
+Erdős–Rényi network (Fig. 9), navigate to the folder
+[Fig. 9/UDnD/OGG](Fig.%209/UDnD/OGG/) and execute:
+
+```bash
 python plotting.py
 ```
 
-The script reads `ER_average_N=100_p=0.1_R=100.txt` and writes two PNG files showing convergence and final values. The five columns are generation, upstream frequency, downstream frequency, defector frequency and cooperation level. The script can overwrite the existing PNG files. Run it in a copy of the folder if you want to preserve them.
+The plotting script reads the numerical data stored in
+`ER_average_N=100_p=0.1_R=100.txt`. The five columns of this
+file correspond to:
 
+1. Generation number
+2. Frequency of upstream reciprocators
+3. Frequency of downstream reciprocators
+4. Frequency of defectors
+5. Cooperation level
+
+The script generates two plots showing the temporal evolution
+of these quantities and their final values, respectively.
+The same procedure can be followed for the other network
+topologies and evolutionary update mechanisms using their
+corresponding plotting scripts.
 For simulations and the other analyses, install the additional Python packages as needed.
 
 ```powershell
@@ -80,9 +99,9 @@ Choose the resetting rule first, then the behavioural types, then the update sch
 
 - `OGG` resets gratitude and public image globally. `OGL` resets them locally.
 - `UDf` is the baseline system. `UDDf` is the full system.
-- `10%_semi_synchronous` contains five update attempts per generation. The single-attempt folders are named `asynchronous` in the full system and `aynchronous` in the baseline system.
+- `10%_semi_synchronous` contains 0.1N update attempts per generation. The single-attempt folders are named `asynchronous` in the full system and `aynchronous` in the baseline system.
 
-For the [OGG baseline with five attempts](Fig.%208/OGG/UDf/10%25_semi_synchronous/N%3D50/), open the additional `N=50` folder. Figure 8 plotting scripts are named `ploting.py`.
+
 
 ### Figures 9–11 — Heterogeneous networks
 
