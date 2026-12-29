@@ -38,7 +38,11 @@ for j, N in enumerate(N_values):
 
 #white color for low values
 def hex_cmap(hex_color, name):
-    return LinearSegmentedColormap.from_list(name, ["#ffffff", hex_color])
+    cmap = LinearSegmentedColormap.from_list(
+        name, ["#FFFFFF", hex_color]
+    )
+    cmap.set_bad("white")
+    return cmap
 
 # Create subplots
 fig, axs = plt.subplots(2, 2, figsize=(8, 5))
@@ -51,7 +55,7 @@ plots = [
     (C, "Cooperation", hex_cmap("#555555", "grey"))
 ]
 
-#ploting
+
 for ax, (matrix, title, cmap) in zip(axs.flat, plots):
     im = ax.imshow(matrix,
                    origin='lower',
@@ -61,7 +65,8 @@ for ax, (matrix, title, cmap) in zip(axs.flat, plots):
 
     # ax.set_title(title,fontsize=20)
     ax.set_xlabel(r"$N$",fontsize=15)
-    ax.set_ylabel(r"$k$",fontsize=15)
+    ax.set_ylabel(r"$k$", fontsize=15,
+              rotation=0, labelpad=10)
 
     #y ticks setting
     ytick_vals = list(range(2, max_N+1, 30))
@@ -70,21 +75,38 @@ for ax, (matrix, title, cmap) in zip(axs.flat, plots):
     ax.set_yticklabels(ytick_vals,fontsize=10)
 
     #x ticks setting
-    ax.set_xlim(0, len(N_values)-1)
+    ax.set_xlim(-0.5, len(N_values)-0.5)
     xtick_positions = list(range(0, len(N_values), 3))
     xtick_labels = [N_values[i] for i in xtick_positions]
     ax.set_xticks(xtick_positions)
     ax.set_xticklabels(xtick_labels,fontsize=10)
 
+    ax.yaxis.tick_right()
+    ax.yaxis.set_label_position("right")
+
+    ax.spines["top"].set_visible(False)
+    ax.spines["left"].set_visible(False)
+
     # Create colorbar axis
     divider = make_axes_locatable(ax)
-    cax = divider.append_axes("right", size="6%", pad=0.05)
+    cax = divider.append_axes("left", size="6%", pad=0.15)
+
     cbar = fig.colorbar(im, cax=cax)
-    cbar.ax.tick_params(labelsize=10)  # increase tick fontsize
+    cbar.ax.tick_params(labelsize=10)
+    cbar.ax.yaxis.set_ticks_position("left")
+    x_edges = np.arange(len(N_values) + 1) - 0.5
+    y_boundary = np.asarray(N_values) - 2.5
+
+    ax.stairs(y_boundary, x_edges,baseline=None,
+        color='black', linewidth=0.8)
+    
+    ax.plot([x_edges[0], x_edges[0]],
+        [-0.5, y_boundary[0]],
+        color='black', linewidth=0.8,
+        clip_on=False)
 
 plt.tight_layout()
 plt.savefig('number_vs_degree.png',dpi=300)
-
 
 #===============================================================================
 #------ploting the zoomed version the insets of the figure------
@@ -110,8 +132,8 @@ im = ax.imshow(zoom_up,
                interpolation='none',vmin=0.0, vmax=1.0)
 
 # ax.set_title("Upstream (Zoomed)")
-# ax.set_xlabel("N")
-# ax.set_ylabel("k")
+ax.set_xlabel(r"$N$",fontsize=30)
+ax.set_ylabel(r"$k$",fontsize=30,rotation=0, labelpad=10)
 
 # ticks
 k_vals = list(range(k_min, k_max+1, 2))
@@ -153,8 +175,8 @@ im = ax.imshow(zoom_down,
                interpolation='none',vmin=0.0, vmax=1.0)
 
 # ax.set_title("Upstream (Zoomed)")
-# ax.set_xlabel("N")
-# ax.set_ylabel("k")
+ax.set_xlabel(r"$N$",fontsize=30)
+ax.set_ylabel(r"$k$",fontsize=30,rotation=0, labelpad=10)
 
 # ticks
 k_vals = list(range(k_min, k_max+1, 2))
@@ -196,9 +218,8 @@ im = ax.imshow(zoom_def,
                interpolation='none',vmin=0.0, vmax=1.0)
 
 # ax.set_title("Upstream (Zoomed)")
-# ax.set_xlabel("N")
-# ax.set_ylabel("k")
-
+ax.set_xlabel(r"$N$",fontsize=30)
+ax.set_ylabel(r"$k$",fontsize=30,rotation=0, labelpad=10)
 # ticks
 k_vals = list(range(k_min, k_max+1, 2))
 ytick_positions = [k - k_min for k in k_vals]
@@ -238,8 +259,8 @@ im = ax.imshow(zoom_coop,
                interpolation='none',vmin=0.0, vmax=1.0)
 
 # ax.set_title("Upstream (Zoomed)")
-# ax.set_xlabel("N")
-# ax.set_ylabel("k")
+ax.set_xlabel(r"$N$",fontsize=30)
+ax.set_ylabel(r"$k$",fontsize=30,rotation=0, labelpad=10)
 
 # ticks
 k_vals = list(range(k_min, k_max+1, 2))

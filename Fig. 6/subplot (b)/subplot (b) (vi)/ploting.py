@@ -31,4 +31,29 @@ plt.yticks(fontsize=25)
 plt.xlabel(r"$k$",fontsize=30)
 plt.tight_layout()
 plt.savefig('Degree_vs_UDDf.png')
+
+
+# Separate small-k inset figure
+mask = (k_list >= 2) & (k_list <= 10)
+
+fig, ax = plt.subplots(figsize=(4, 3))
+
+ax.plot(k_list[mask], up_list[mask],
+        marker='o', markersize=4, color='#FF0000')
+ax.plot(k_list[mask], down_list[mask],
+        marker='o', markersize=4, color='#4F7942')
+ax.plot(k_list[mask], def_list[mask],
+        marker='o', markersize=4, color='#6082B6')
+ax.plot(k_list[mask], coop_list[mask],
+        marker='o', markersize=4, color='#555555')
+
+ax.set_xlim(1.8, 10.2)
+ax.set_xticks(np.arange(2, 11, 2))
+ax.tick_params(axis='both', labelsize=30)
+ax.set_xlabel(r'$k$', fontsize=30)
+ax.grid(True, alpha=0.3)
+
+fig.tight_layout()
+fig.savefig('Degree_vs_UDDf_inset.png', bbox_inches='tight',dpi=300)
+
 plt.show()
