@@ -34,7 +34,11 @@ for j, N in enumerate(N_values):
 
 #white color for low values
 def hex_cmap(hex_color, name):
-    return LinearSegmentedColormap.from_list(name, ["#ffffff", hex_color])
+    cmap = LinearSegmentedColormap.from_list(
+        name, ["#FFFFFF", hex_color]
+    )
+    cmap.set_bad("#E9F8AA")
+    return cmap
 
 # Create subplots
 fig, axs = plt.subplots(2, 2, figsize=(8, 5))
@@ -73,7 +77,7 @@ for ax, (matrix, title, cmap), (i,j) in zip(axs.flat,plots, positions):
     ax.set_yticklabels(ytick_vals,fontsize=10)
 
     # x ticks setting
-    ax.set_xlim(0, len(N_values)-1)
+    ax.set_xlim(-0.5, len(N_values)-0.5)
     xtick_positions = list(range(0, len(N_values), 3))
     xtick_labels = [N_values[i] for i in xtick_positions]
     ax.set_xticks(xtick_positions)
@@ -115,8 +119,8 @@ im = ax.imshow(zoom_up,
                interpolation='none',vmin=0.0, vmax=1.0)
 
 # ax.set_title("Upstream (Zoomed)")
-# ax.set_xlabel("N")
-# ax.set_ylabel("k")
+ax.set_xlabel(r"$N$",fontsize=25)
+ax.set_ylabel(r"$k$",fontsize=25)
 
 # ticks
 k_vals = list(range(k_min, k_max+1, 2))
@@ -157,8 +161,8 @@ im = ax.imshow(zoom_def,
                interpolation='none',vmin=0.0, vmax=1.0)
 
 # ax.set_title("Upstream (Zoomed)")
-# ax.set_xlabel("N")
-# ax.set_ylabel("k")
+ax.set_xlabel(r"$N$",fontsize=25)
+ax.set_ylabel(r"$k$",fontsize=25)
 
 # ticks
 k_vals = list(range(k_min, k_max+1, 2))
@@ -199,8 +203,8 @@ im = ax.imshow(zoom_coop,
                interpolation='none',vmin=0.0, vmax=1.0)
 
 
-# ax.set_xlabel("N")
-# ax.set_ylabel("k")
+ax.set_xlabel(r"$N$",fontsize=25)
+ax.set_ylabel(r"$k$",fontsize=25)
 
 # ticks
 k_vals = list(range(k_min, k_max+1, 2))
